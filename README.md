@@ -23,6 +23,7 @@ A tool for inventorying all IT devices
 
 ![Lang](https://img.shields.io/badge/Language-HTML-blue)
 ![Lang](https://img.shields.io/badge/Language-CSS-blue)
+![Lang](https://img.shields.io/badge/Language-JavaScript-blue)
 ![Lang](https://img.shields.io/badge/Language-PHP-blue)
 <br>
 ![IDE](https://img.shields.io/badge/IDE-Notepad-purple)

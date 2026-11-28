@@ -3,20 +3,14 @@ A tool for inventorying all IT devices
 
 
 
-## Authors
+## 👤 Author
 
 * [@remusrigo](https://github.com/RemusRigo)
 * [@remusrigo](https://sourceforge.net/u/remusrigo/profile)
 
 
-## Documentation
 
-* [Install Guide](Install%20Guide.md) - install XAMPP, create the database, configure the application
-* [Users Guide](Users%20Guide.md) - log in, browse devices, add and edit devices, manage IP's
-
-
-
-## Features
+## ✨ Features
 
 * Color entire row depending
 * Total of records found in # of seconds
@@ -25,7 +19,22 @@ A tool for inventorying all IT devices
 
 
 
-## Roadmap
+## 🛠️ Statistics
+
+![Lang](https://img.shields.io/badge/Language-HTML-blue)
+![Lang](https://img.shields.io/badge/Language-CSS-blue)
+![Lang](https://img.shields.io/badge/Language-JavaScript-blue)
+![Lang](https://img.shields.io/badge/Language-PHP-blue)
+<br>
+![IDE](https://img.shields.io/badge/IDE-Notepad-purple)
+<br>
+![status](https://img.shields.io/badge/status-completed-brightgreen)
+<br>
+![Downloads](https://img.shields.io/github/downloads/RemusRigo/ITInventory-WebDev/total)
+
+
+
+## 🗺️ Roadmap
 
 * 2026-11-28: Fix: unclosed tags, missed quotes
 * 2026-11-27: Add: Add Port & Category columns in Tools > List locations > list all devices on location

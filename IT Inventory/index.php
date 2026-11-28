@@ -1,9 +1,8 @@
 <?php
 //-------------------------------------------------------------------------------------------------
-//   IT Inventory
-//      © 2025 Remus Rigo
-//         v1.1.20260303
-//   main page 
+// IT Inventory: index.php
+//    © 2025 Remus Rigo
+//       v1.1.20261128
 //-------------------------------------------------------------------------------------------------
 
 session_start();
@@ -102,7 +101,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET')
          const box = document.querySelector('.scroll-box');
          const content = document.getElementById('content');
 
-        fetch('README.md')
+        fetch('Roadmap.md')
         .then(r => r.text())
         .then(md => {
         content.innerHTML = marked.parse(md);
