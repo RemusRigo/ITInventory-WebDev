@@ -4,47 +4,44 @@
 *       v1.1.20261005
 **************************************************************************************************/
 
-
 table.ItemsTable {
-   table-layout: auto !important;
+   border-collapse: collapse;
+   table-layout: auto;
+   width: auto;
 }
 
 table.ItemsTable tr:nth-child(even) {
-    background: #f9f9f9;
+   background: #f9f9f9;
 }
 
-table.ItemsTable thead tr.filters th input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 3px 5px;
+table.ItemsTable th,
+table.ItemsTable td {
+   text-align: left;
+   white-space: nowrap;
+   padding: 2px 4px;
+   vertical-align: top;
 }
 
-table.ItemsTable td,
-table.ItemsTable th {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+.FilterRow th {
+   padding: 1px;
+}
+
+.FilterRow input,
+.FilterRow select {
+   width: 100%;
+   min-width: 40px;
+   box-sizing: border-box;
+   margin: 0;
 }
 
 .dataTables_wrapper {
-   width: auto !important;
-   margin: 0 !important;
+   width: auto;
+   margin: 0;
 }
-
-
-#ItemsTable {
-    width: auto !important;
-    table-layout: auto !important;
-}
-
-#ItemsTable col {
-    width: auto !important;
-}
-
 
 /* Make links look normal text */
 a.nolink {
    color: inherit;
-   display: block; /* ensures full clickable area */
    text-decoration: none;
+   display: block;
 }

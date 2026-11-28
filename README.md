@@ -14,9 +14,18 @@ A tool for inventorying all IT devices
 ## Installation
 
 * install a web server (XAMPP)
-* go to ./Install and run Create\_DB.bat to create the database and all tables
+* create the database and all tables with ./Install/Install.sql
 * default user: admin
 * default password: admin
+
+Step by step instructions: [Install Guide](Install%20Guide.md)
+
+
+
+## Documentation
+
+* [Install Guide](Install%20Guide.md) - install XAMPP, create the database, configure the application
+* [Users Guide](Users%20Guide.md) - log in, browse devices, add and edit devices, manage IP's
 
 
 
@@ -29,22 +38,11 @@ A tool for inventorying all IT devices
 
 
 
-## Statistics
-
-![PHP](https://img.shields.io/badge/Language-PHP-blue)
-![HTML](https://img.shields.io/badge/Language-HTML-blue)
-![CSS](https://img.shields.io/badge/Language-CSS-blue)
-![JS](https://img.shields.io/badge/Language-JavaScript-blue)
-![JSON](https://img.shields.io/badge/File-JSON-yellow)
-<br>
-![status](https://img.shields.io/badge/status-completed-brightgreen) 
-![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/RemusRigo/ITInventory-WebDev/total)
-
-
-
 ## Roadmap
 
-* 2026-10-05: Upd: Filter data from table header row + hide new empty columns
+* 2026-11-28: Fix: unclosed tags, missed quotes
+* 2026-11-27: Add: Add Port & Category columns in Tools > List locations > list all devices on location
+* 2026-10-05: Mod: Filter data from table header row + hide new empty columns
 * 2026-10-01: Add: Filter data from table header row
 * 2026-05-28: Add: Markdown scrolling text that displays the README.md
 * 2026-05-25: Add: Edit device by click on ID in Locations and IP list

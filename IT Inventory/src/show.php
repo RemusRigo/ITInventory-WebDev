@@ -1,15 +1,25 @@
 <?php
 //-------------------------------------------------------------------------------------------------
-//   IT Inventory
-//      © 2025 Remus Rigo
-//         v1.0.20260914
-//   show devices
+// IT Inventory: show.php: show devices
+//    © 2025 Remus Rigo
+//       v1.0.20261128
 //-------------------------------------------------------------------------------------------------
 
 // starting time for sql query
 $start = microtime(true);
 
-$showCat=htmlspecialchars($_GET['cat']);
+$showCat = $_GET['cat'] ?? '';
+$catId = null;                       // null = all devices
+
+if ($showCat !== 'all')
+{
+   if (!ctype_digit($showCat))       // only whole positive numbers
+   {
+      echo "\n<p>Invalid category.";
+      return;                        // stop show.php, index.php continues with the footer
+   }
+   $catId = (int)$showCat;
+}
 
 if ($showCat == "all")
 {
@@ -29,16 +39,11 @@ if ($showCat == "all")
       LEFT JOIN locations AS locations ON devices.location1 = locations.ID
       LEFT JOIN status ON devices.status_id = status.id
       ORDER BY devices.hostname ASC";
-      
-      $sqlModels = "SELECT DISTINCT model
-         FROM devices
-         WHERE model IS NOT NULL AND model <> ''
-         ORDER BY model";
 }
 else
 {
    // check if value is number and if it is in category range
-   if (is_numeric($showCat))
+   if ($catId !== null)
    {
       $sql = "SELECT
             devices.id, devices.hostname,
@@ -55,32 +60,37 @@ else
          LEFT JOIN ip AS ip ON devices.ip_id = ip.ID
          LEFT JOIN locations AS locations ON devices.location1 = locations.ID
          LEFT JOIN status ON devices.status_id = status.id
-         WHERE category_id = $showCat
+         WHERE devices.category_id = ?
          ORDER BY devices.hostname";
-         
-      $sqlModels = "SELECT DISTINCT model, category_id
-         FROM devices
-         WHERE model IS NOT NULL AND model <> '' AND category_id = $showCat
-         ORDER BY model";
 
       $sqlCategory = "SELECT devices.id, category.name AS category_name
          FROM devices
          LEFT JOIN category ON devices.category_id = category.id
-         WHERE category_id = $showCat
+         WHERE devices.category_id = ?
          LIMIT 1";
    }
 }
 
-$conn = new mysqli("localhost", $User, $UserPsw, "ITDB");
+// Run a query; bind the category ID if one is selected
+function RunCategoryQuery($conn, $sql, $catId)
+{
+   if ($catId === null)
+   {
+      return $conn->query($sql);
+   }
+   $stmt = $conn->prepare($sql);
+   $stmt->bind_param("i", $catId);
+   $stmt->execute();
+   return $stmt->get_result();
+}
+
+$conn = new mysqli("localhost", $User, $UserPsw, "itdb");
 if ($conn->connect_error)
 {
    die("Database connection failed: " . $conn->connect_error);
 }
 
-$result = $conn->query($sql);
-$resultModels = $conn->query($sqlModels);
-
-$models = [];
+$result = RunCategoryQuery($conn, $sql, $catId);
 
 // ending time for sql query
 $end = microtime(true);
@@ -93,9 +103,12 @@ if ($result->num_rows > 0)
    }
    else
    {
-      $resultCategory = $conn->query($sqlCategory);
+      $resultCategory = RunCategoryQuery($conn, $sqlCategory, $catId);
       $header_row = $resultCategory->fetch_assoc();
-      echo "<script>document.querySelector(\"div[name='header_title']\").innerHTML = \"IT Inventory: ".$header_row['category_name']."\";</script>";
+
+      //echo "<script>document.querySelector(\"div[name='header_title']\").innerHTML = \"IT Inventory: ".$header_row['category_name']."\";</script>";
+      $title = json_encode("IT Inventory: " . ($header_row['category_name'] ?? ''), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+      echo "<script>document.querySelector(\"div[name='header_title']\").textContent = $title;</script>";
    }
 
    // Header row
@@ -190,7 +203,7 @@ if ($result->num_rows > 0)
 
       if( $loggedUser=="admin" )
       {
-         echo "<td><a href=index.php?updateDevice=" .htmlspecialchars($row['id']) . " class='nolink'>" . htmlspecialchars($row['id']) . "</td>";
+         echo "<td><a href='index.php?updateDevice=" .htmlspecialchars($row['id']) . "' class='nolink'>" . htmlspecialchars($row['id']) . "</a></td>";
       }
       else
       {
@@ -204,7 +217,17 @@ if ($result->num_rows > 0)
       echo "<td>" . htmlspecialchars($row['category_name']) . "</td>";
       echo "<td>" . htmlspecialchars($row['inventory']) . "</td>";    
       echo "<td>" . htmlspecialchars($row['sn']) . "</td>";
-      echo "<td><a href='https://".$row['ip_id']."' class='nolink'>" . htmlspecialchars($row['ip_id']) . ($row['ip_isactive'] ? " <b style='color: green;'>&checkmark;</b>" : "") . "</a></td>";
+      //echo "<td><a href='https://".$row['ip_id']."' class='nolink'>" . htmlspecialchars($row['ip_id']) . ($row['ip_isactive'] ? " <b style='color: green;'>&checkmark;</b>" : "") . "</a></td>";
+      $ipText = htmlspecialchars($row['ip_id'] ?? '');
+      if ($ipText !== '')
+      {
+         $ipActive = $row['ip_isactive'] ? " <b style='color: green;'>&checkmark;</b>" : "";
+         echo "<td><a href='https://$ipText' class='nolink'>$ipText $ipActive</a></td>";
+      }
+      else
+      {
+         echo "<td></td>";
+      }
       echo "<td>" . htmlspecialchars($row['port']) . "</td>";
       echo "<td>" . htmlspecialchars($row['ip2']) . "</td>";
       echo "<td>" . htmlspecialchars($row['mac']) . "</td>";
@@ -232,6 +255,9 @@ if ($result->num_rows > 0)
 
    // Filter by header row
    echo "<script src='js/FilterTable.js'></script>";
+
+   // Sort by header row
+   echo "<script src='js/SortTable.js'></script>";
 
 
    // Total rows and fetch time

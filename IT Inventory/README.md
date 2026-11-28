@@ -31,7 +31,10 @@ A tool for inventorying all IT devices
 
 ## Roadmap
 
-* 2026-10-05: Upd: Filter data from table header row + hide new empty columns
+* 2026-11-28: Fix: session fixation
+* 2026-11-28: Fix: unclosed tags, missed quotes
+* 2026-11-27: Add: Add Port & Category columns in Tools > List locations > list all devices on location
+* 2026-10-05: Mod: Filter data from table header row + hide new empty columns
 * 2026-10-01: Add: Filter data from table header row
 * 2026-05-28: Add: Markdown scrolling text that displays the README.md
 * 2026-05-25: Add: Edit device by click on ID in Locations and IP list

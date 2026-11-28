@@ -8,6 +8,28 @@
 
 session_start();
 
+// Token for forms (protects against requests sent from other websites)
+if (empty($_SESSION['csrf_token']))
+{
+   $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+// Language switch: works on every page, logged in or not ----------------------------------------
+if (isset($_GET['lang']))
+{
+   // Save language for the current user only (accept known languages only)
+   if (in_array($_GET['lang'], ['en', 'ro'], true))
+   {
+      $_SESSION['language'] = $_GET['lang'];
+   }
+
+   // Reload the same page without the lang parameter
+   $params = $_GET;
+   unset($params['lang']);
+   header('Location: index.php' . ($params ? '?' . http_build_query($params) : ''));
+   exit;
+}
+
 // check if user is logged
 if (isset($_SESSION['user_id']))
 {
@@ -54,6 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET')
       echo "
       <div class='div-login'>   
         <form action='login.php' method='POST'>
+        <input type='hidden' name='csrf_token' value='{$_SESSION['csrf_token']}'>
           <table align='center' border='0'>
             <tr>
               <td><label for='username'>Username:</label></td>
@@ -74,19 +97,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET')
 
       // Read Me
       echo "<div class='scroll-box'><div id='content' class='scroll-content'></div></div>
-
       <script src='https://cdn.jsdelivr.net/npm/marked/marked.min.js'></script>
       <script>
          const box = document.querySelector('.scroll-box');
-  const content = document.getElementById('content');
+         const content = document.getElementById('content');
 
-  fetch('README.md')
-    .then(r => r.text())
-    .then(md => {
-      content.innerHTML = marked.parse(md);
+        fetch('README.md')
+        .then(r => r.text())
+        .then(md => {
+        content.innerHTML = marked.parse(md);
 
-      // Wait for browser to render the HTML
-      requestAnimationFrame(() => {
+        // Wait for browser to render the HTML
+        requestAnimationFrame(() => {
         const boxHeight = box.clientHeight;
         const contentHeight = content.scrollHeight;
 
@@ -120,7 +142,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET')
       //file_put_contents('json/config.json', json_encode($config, JSON_PRETTY_PRINT));
 
       $actionFound = null;
-      $actions = ['addDevice', 'cat', 'IP', 'list', 'lang', 'manageIP', 'updateDevice'];
+      $actions = ['addDevice', 'cat', 'IP', 'list', 'manageIP', 'updateDevice'];
 
       foreach ($actions as $action)
       {
@@ -136,14 +158,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET')
 
       switch ($actionFound)
       {
-         case 'lang':
-            $config = json_decode(file_get_contents('json/config.json'), true);
-            $config['language'] = $_GET['lang'];
-            file_put_contents('json/config.json', json_encode($config, JSON_PRETTY_PRINT));
-            $back = $_SERVER['HTTP_REFERER'] ?? 'index.php';
-            header("Location: $back");
-            break;
-
          case 'addDevice':
          case 'updateDevice':
             include 'src/dev.php';

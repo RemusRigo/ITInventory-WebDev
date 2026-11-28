@@ -1,9 +1,8 @@
 <?php
 //-------------------------------------------------------------------------------------------------
-//   IT Inventory
-//      © 2025 Remus Rigo
-//         v2026-05-14
-//   build menu
+// IT Inventory: menu.php: build menu
+//    © 2025 Remus Rigo
+//       v1.0.20261128
 //-------------------------------------------------------------------------------------------------
 
 echo "\n<ul>";
@@ -12,7 +11,7 @@ echo "\n<ul>";
 echo "\n<li><a href='index.php?cat=all'>All</a></li>";
 echo "\n<li class='sep'> </li>";
 
-$conn = new mysqli("localhost", $User, $UserPsw, "ITDB");
+$conn = new mysqli("localhost", $User, $UserPsw, "itdb");
 if ($conn->connect_error)
 {
    die("Database connection failed: " . $conn->connect_error);
@@ -23,7 +22,7 @@ if ($result->num_rows > 0)
 {
   while ($row = $result->fetch_assoc())
    {
-      echo "\n<li><a href='index.php?cat=". $row['id'] ."'>" .$row['name']. "</a></li>";
+      echo "\n<li><a href='index.php?cat=". urlencode($row['id']) ."'>" . htmlspecialchars($row['name']) . "</a></li>";
    }
 }
 

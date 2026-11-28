@@ -42,7 +42,11 @@ $configPath = __DIR__ . '/../json/config.json';
 $config = json_decode(file_get_contents($configPath), true);
 
 // get settings (if missing load defaults)
-$langCode = $config['language'] ?? 'en';
+$langCode = $_SESSION['language'] ?? $config['language'] ?? 'en';
+if (!in_array($langCode, ['en', 'ro'], true))
+{
+   $langCode = 'en';
+}
 $User = $config['User'] ?? 'root';
 $UserPsw = $config['UserPsw'] ?? '';
 

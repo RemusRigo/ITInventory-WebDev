@@ -12,11 +12,11 @@ echo "<div name='settings' class='settings'>";
 // Add language
 $configPath = __DIR__ . '/../json/config.json';
 $config = json_decode(file_get_contents($configPath), true);
-$langCode = $config['language'];
+$langCode = $_SESSION['language'] ?? $config['language'] ?? 'en';
       
 echo "\n<form method='get'><select name='lang' onchange='this.form.submit()'>";
-echo "<option value='en'"; if ($langCode === 'en') echo 'selected'; echo ">EN English</option>";
-echo "<option value='ro'"; if ($langCode === 'ro') echo 'selected'; echo ">RO Română</option>";
+echo "<option value='en'"; if ($langCode === 'en') echo ' selected'; echo ">EN English</option>";
+echo "<option value='ro'"; if ($langCode === 'ro') echo ' selected'; echo ">RO Română</option>";
 echo "</select>";
 foreach ($_GET as $key => $value)
 {

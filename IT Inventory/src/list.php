@@ -2,13 +2,13 @@
 //-------------------------------------------------------------------------------------------------
 //   IT Inventory: list locations / devices / IP's
 //      © 2026 Remus Rigo
-//         v1.1.20261005
+//         v1.1.20261128
 //-------------------------------------------------------------------------------------------------
 
 // starting time for sql query
 $start = microtime(true);
 
-$conn = new mysqli("localhost", $User, $UserPsw, "ITDB");
+$conn = new mysqli("localhost", $User, $UserPsw, "itdb");
 if ($conn->connect_error)
 {
    die("Database connection failed: " . $conn->connect_error);
@@ -16,35 +16,35 @@ if ($conn->connect_error)
 
 $list=htmlspecialchars($_GET['list']);
 
+// accept only known lists
+if ($list !== "location" && $list !== "ip")
+{
+   echo "\n<p>Unknown list.";
+   return;                           // stop list.php, index.php continues with the footer
+}
+
 //-------------------------------------------------------------------------------------------------
 // Query locations
+
 if ($list == "location")
-{
-   // Query all locations
-   if (!isset($_GET['id']))
+{ 
+   if (!isset($_GET['id']))   // all locations ----------------------------------------------------
    {
       // Show all locations
       $sql = "SELECT id, name
          FROM locations
          ORDER BY name";
 
-      // Show only locations that have devices
-      //SELECT l.id, l.name
-      //   FROM locations l
-      //   JOIN devices d ON d.location1 = l.id
-      //   GROUP BY l.id, l.name
-      //   ORDER BY l.name
-
       $stmt = $conn->prepare($sql);
       $stmt->execute();
       $result = $stmt->get_result();
    }
 
-   // Query all devices on location
-   if (isset($_GET['id']))
+   if (isset($_GET['id']))   // all devices on location -------------------------------------------
    {
-      $sql = "SELECT d.id, d.hostname, d.description, l.name AS location_name, ip.IPv4, d.ip2
+      $sql = "SELECT d.id, d.hostname, d.description, c.name AS category_name, l.name AS location_name, ip.IPv4, d.ip2, d.port
         FROM devices d
+        LEFT JOIN category c ON d.category_id = c.id
         LEFT JOIN locations l ON l.id = d.location1
         LEFT JOIN ip ip ON ip.id = d.ip_id
         WHERE d.location1 = ?
@@ -97,7 +97,7 @@ if ($result->num_rows > 0)
          // Filter row
          echo "\n<tr class='FilterRow'>";
          echo "<th><input type='text' placeholder='ID'></th>";
-         echo "<th><input type='text' placeholder={$cfgLang['Location1']}></th>";
+         echo "<th><input type='text' placeholder='" . htmlspecialchars($cfgLang['Location1'], ENT_QUOTES) . "'></th>";
          echo "</tr>";
 
          echo "</thead><tbody>";
@@ -121,8 +121,10 @@ if ($result->num_rows > 0)
          echo "<th>ID</th>";
          echo "<th>{$cfgLang['HostName']}</th>";
          echo "<th>{$cfgLang['Description']}</th>";
+         echo "<th>{$cfgLang['Category']}</th>";
          echo "<th>{$cfgLang['IP1']}</th>";
          echo "<th>{$cfgLang['IP2']}</th>";
+         echo "<th>{$cfgLang['Port']}</th>";
          echo "</tr>";
 
          // Filter row
@@ -130,8 +132,10 @@ if ($result->num_rows > 0)
          echo "<th><input type='text' placeholder='ID'></th>";
          echo "<th><input type='text' placeholder='HostName'></th>";
          echo "<th><input type='text' placeholder='Description'></th>";
+         echo "<th><input type='text' placeholder='Category'></th>";
          echo "<th><input type='text' placeholder='IP1'></th>";
          echo "<th><input type='text' placeholder='IP2'></th>";
+         echo "<th><input type='text' placeholder='Port'></th>";
          echo "</tr>";
 
          echo "</thead><tbody>";
@@ -141,7 +145,7 @@ if ($result->num_rows > 0)
             echo "<tr>";
             if( htmlspecialchars($_SESSION['username'])=="admin" )
             {
-               echo "<td><a href=index.php?updateDevice=" .htmlspecialchars($row['id']) . " class='nolink'>" . htmlspecialchars($row['id']) . "</td>";
+               echo "<td><a href='index.php?updateDevice=" .htmlspecialchars($row['id']) . "' class='nolink'>" . htmlspecialchars($row['id']) . "</a></td>";
             }
             else
             {
@@ -149,8 +153,10 @@ if ($result->num_rows > 0)
             }
             echo "<td>". htmlspecialchars($row['hostname']) ."</td>
                <td>". htmlspecialchars($row['description']) ."</td>
+               <td>". htmlspecialchars($row['category_name']) ."</td>
                <td>". htmlspecialchars($row['IPv4']) ."</td>
                <td>". htmlspecialchars($row['ip2']) ."</td>
+               <td>". htmlspecialchars($row['port']) ."</td>
                </tr>";
          }
       }
@@ -186,7 +192,7 @@ if ($result->num_rows > 0)
          echo "<tr>";
          if( htmlspecialchars($_SESSION['username'])=="admin" )
          {
-            echo "<td><a href=index.php?updateDevice=" .htmlspecialchars($row['id']) . " class='nolink'>" . htmlspecialchars($row['id']) . "</td>";
+            echo "<td><a href='index.php?updateDevice=" .htmlspecialchars($row['id']) . "' class='nolink'>" . htmlspecialchars($row['id']) . "</a></td>";
          }
          else
          {
@@ -213,5 +219,16 @@ if ($result->num_rows > 0)
 }
 else
 {
-   echo "\n<p>No devices found.";
+   if ($list == "location" && !isset($_GET['id']))
+   {
+      echo "\n<p>No locations found.";
+   }
+   elseif ($list == "location")
+   {
+      echo "\n<p>No devices found on this location.";
+   }
+   else
+   {
+      echo "\n<p>No IP addresses assigned to devices.";
+   }
 }
