@@ -43,7 +43,8 @@ A tool for inventorying all IT devices
 
 ## 🗺️ Roadmap
 
-* 2026-11-28: Fix: unclosed tags, missed quotes
+* 2026-11-28: Mod: Rename README.md to Roadmap.md and removed some info (keep it simple, no need for two identical files)
+* 2026-11-28: Fix: unclosed tags, missed quotes, typo's (everything is edited in Notepad.exe)
 * 2026-11-27: Add: Add Port & Category columns in Tools > List locations > list all devices on location
 * 2026-10-05: Mod: Filter data from table header row + hide new empty columns
 * 2026-10-01: Add: Filter data from table header row
