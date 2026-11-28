@@ -1,5 +1,4 @@
 # IT Inventory
-
 A tool for inventorying all IT devices
 
 
@@ -8,18 +7,6 @@ A tool for inventorying all IT devices
 
 * [@remusrigo](https://github.com/RemusRigo)
 * [@remusrigo](https://sourceforge.net/u/remusrigo/profile)
-
-
-
-## Installation
-
-* install a web server (XAMPP)
-* create the database and all tables with ./Install/Install.sql
-* default user: admin
-* default password: admin
-
-Step by step instructions: [Install Guide](Install%20Guide.md)
-
 
 
 ## Documentation
@@ -84,6 +71,4 @@ Step by step instructions: [Install Guide](Install%20Guide.md)
 * 2025-12-26: Add: Add new device
 * 2025-12-16: Add: Separate menu for Standard/Admin user
 * 2025-12-11: Project started
-
-## 
 

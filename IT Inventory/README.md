@@ -1,5 +1,4 @@
 # IT Inventory
-
 A tool for inventorying all IT devices
 
 
@@ -10,13 +9,10 @@ A tool for inventorying all IT devices
 * [@remusrigo](https://sourceforge.net/u/remusrigo/profile)
 
 
+## Documentation
 
-## Installation
-
-* install a web server (XAMPP)
-* go to ./Install and run Create\_DB.bat to create the database and all tables
-* default user: admin
-* default password: admin
+* [Install Guide](Install%20Guide.md) - install XAMPP, create the database, configure the application
+* [Users Guide](Users%20Guide.md) - log in, browse devices, add and edit devices, manage IP's
 
 
 
@@ -31,7 +27,6 @@ A tool for inventorying all IT devices
 
 ## Roadmap
 
-* 2026-11-28: Fix: session fixation
 * 2026-11-28: Fix: unclosed tags, missed quotes
 * 2026-11-27: Add: Add Port & Category columns in Tools > List locations > list all devices on location
 * 2026-10-05: Mod: Filter data from table header row + hide new empty columns
@@ -76,6 +71,4 @@ A tool for inventorying all IT devices
 * 2025-12-26: Add: Add new device
 * 2025-12-16: Add: Separate menu for Standard/Admin user
 * 2025-12-11: Project started
-
-## 
 
